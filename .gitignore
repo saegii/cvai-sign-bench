@@ -1,0 +1,13 @@
+# Dataset (download instructions in README)
+data/
+
+
+# Virtual Environment
+.venv/
+venv/
+
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
