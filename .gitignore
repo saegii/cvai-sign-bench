@@ -15,3 +15,7 @@ venv/
 
 # Trained models
 results/models/
+
+
+#pycache
+__pycache__
