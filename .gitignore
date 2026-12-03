@@ -11,3 +11,7 @@ venv/
 .DS_Store
 .vscode/
 .idea/
+
+
+# Trained models
+results/models/

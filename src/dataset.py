@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent / "data" / "gtsrb"
+MODELS = Path(__file__).resolve().parent.parent / "results" / "models"
 SIZE = 64
 CLASSES = {
     1: "Tempo 30",
