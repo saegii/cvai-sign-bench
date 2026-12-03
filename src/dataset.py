@@ -34,8 +34,11 @@ def subset(csv):
 def load(val_frac=0.2, seed=0):
     train, test = subset("Train.csv"), subset("Test.csv")
     track = train.ClassId.astype(str) + "_" + train.Path.str.split("_").str[1]
-    tracks = track.unique()
-    val_tracks = np.random.default_rng(seed).choice(tracks, int(len(tracks) * val_frac), replace=False)
+    rng = np.random.default_rng(seed)
+    val_tracks = []
+    for c in CLASSES:
+        tracks = track[train.ClassId == c].unique()
+        val_tracks.extend(rng.choice(tracks, round(len(tracks) * val_frac), replace=False))
     is_val = track.isin(val_tracks)
     return {"train": read(train[~is_val]), "val": read(train[is_val]), "test": read(test)}
 
