@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import pandas as pd
 
-from src.corruptions import CORRUPTIONS
+from src.corruptions import apply
 from src.dataset import MODELS, load
 from src.predictors import predictors
 
@@ -34,7 +34,7 @@ TARGETS = {"median": ["salt_pepper", "gaussian_noise"], "gauss": ["gaussian_nois
 
 
 def corrupt(x, corruption, severity):
-    return x if severity == 0 else CORRUPTIONS[corruption](x, severity)
+    return x if severity == 0 else apply(x, corruption, severity)
 
 
 def tune(predict, x, y, fix):
